@@ -1,0 +1,241 @@
+% Technical note. Compile with: pdflatex (twice). Needs REVTeX 4-2 and fig1.pdf.
+\documentclass[aps,prd,reprint,superscriptaddress,nofootinbib,floatfix]{revtex4-2}
+\usepackage{amsmath,amssymb,graphicx,bm}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+
+\newcommand{\as}{a_*}
+\newcommand{\bc}[1]{b_{c,#1}}
+\newcommand{\rph}[1]{r_{\mathrm{ph},#1}}
+
+\begin{document}
+
+\title{Anisotropic Randers--Finsler optical medium and azimuthal mode splitting for equatorial Kerr geodesics}
+
+\author{Chase Hamlet}
+\affiliation{Independent researcher}
+% \email{add a contact address before submission}
+% \homepage{add an ORCID iD if you have one}
+\date{December 31, 2026}
+
+\begin{abstract}
+An isotropic refractive index can carry the logarithmic-spiral twist of a Kerr horizon, but it treats prograde and retrograde light alike. We remove this limitation with the stationary medium whose Fermat metric $ds_{\rm opt}=n\,|d\bm x|+\bm g\cdot d\bm x$ is the exact Randers form of the equatorial Kerr metric. With $G=c=M=1$ and Boyer--Lindquist $r$, a flat plane of radius $\rho$ carries $n\rho=r\sqrt{\Delta}/(r-2)$ and $g_\phi=-2\as/(r-2)$. The single throat at $\sqrt{27}$ splits into two, at the prograde and retrograde photon rings, with cutoffs $f_{m,\pm}=|m|c/2\pi\bc{\pm}$ that are higher for prograde waves. The Randers form ends at the ergosphere, which the prograde ring enters at $\as=1/\sqrt2$. An equivalent moving-medium (Zermelo) form continues it to the horizon at any spin. Ray tracing in both forms reproduces Kerr geodesics to better than $10^{-5}$~rad, and the cutoffs converge to the exact quasinormal frequencies with an error that falls as $1/l$.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+A gravitational field acts on light like an optical medium. Gordon~\cite{Gordon1923} and Plebanski~\cite{Plebanski1960} gave the correspondence, and transformation optics turned it into a design rule~\cite{LeonhardtPhilbin2006,Pendry2006}. In a stationary spacetime Fermat's principle gives a Randers--Finsler metric, a Riemannian length plus a one-form, dual to a Zermelo problem of navigation in a wind. Gibbons \textit{et al.}~\cite{Gibbons2009} derived both for Kerr and noted that they fail at the ergosphere.
+
+Reference~\cite{Hamlet2026c} asked which isotropic medium makes a spiral with the twist of the Kerr horizon an exact ray. The answer is
+\begin{equation}
+ n(r)=\frac{R}{r}\sqrt{1+\frac{1}{S^2}},\qquad
+ S(r)=\tau+\frac{r}{\sqrt{R^2-r^2}},
+ \label{eq:iso}
+\end{equation}
+with $\tau=\as/\sqrt{1-\as^2}$ and $n(R)=1$. Here $R$ is the ray's Bouguer constant and $S=r|d\theta/dr|$ its local twist. The rim $r=R$ is a throat of the optical radius $nr$, and $R=\sqrt{27}\,M$ matches it to the Schwarzschild photon sphere. The metric $n|d\bm x|$ is Riemannian and hence reversible, so light sent in either way sees the same medium. Section~IV of Ref.~\cite{Hamlet2026c} noted this limitation. Removing it requires a term odd in $d\phi$, that is, a magnetoelectric vector potential $g_\phi$.
+
+This note supplies that term. The Randers form of Kerr is known~\cite{Gibbons2009}. We map it to an explicit flat-space medium, follow the two photon rings as optical throats through the ergosphere, and test the resulting cutoffs against exact quasinormal frequencies. We set $G=c=M=1$ except where units are shown and take $\as\ge0$ and $\mathrm{Re}\,\omega>0$, so $m>0$ is prograde.
+
+\section{Equatorial Kerr as a medium}
+
+\subsection{Randers decomposition}
+
+At $\theta=\pi/2$, with $\Delta=r^2-2r+\as^2$, null curves satisfy
+\begin{multline}
+0=-\Big(1-\frac2r\Big)dt^2-\frac{4\as}{r}\,dt\,d\phi+\frac{r^2}{\Delta}dr^2\\
++\Big(r^2+\as^2+\frac{2\as^2}{r}\Big)d\phi^2 .
+\label{eq:null}
+\end{multline}
+Solving for $dt$ and keeping the future-directed root gives
+\begin{equation}
+dt=\sqrt{h_{rr}dr^2+h_{\phi\phi}d\phi^2}+g_\phi\,d\phi,
+\label{eq:randers}
+\end{equation}
+\begin{equation}
+h_{rr}=\frac{r^3}{(r-2)\Delta},\quad
+h_{\phi\phi}=\frac{r^2\Delta}{(r-2)^2},\quad
+g_\phi=-\frac{2\as}{r-2}.
+\label{eq:hg}
+\end{equation}
+The one-form diverges at the ergosphere $r=2$, not at the horizon $r_+=1+\sqrt{1-\as^2}$. Its sign is negative, so light is advanced in the sense of rotation. With $C\equiv r^3+\as^2r+2\as^2$, the squared norm of the one-form obeys
+\begin{equation}
+1-\frac{g_\phi^2}{h_{\phi\phi}}=\frac{(r-2)\,C}{r^2\Delta}.
+\label{eq:norm}
+\end{equation}
+Hence $dt>0$ in every direction, and the Randers metric is positive and convex, exactly when $r>2$.
+
+\subsection{Split throats}
+
+A tangential ray advances at $dt=R_\pm|d\phi|$, where the prograde and retrograde optical radii are
+\begin{equation}
+R_\pm=\sqrt{h_{\phi\phi}}\pm g_\phi=\frac{r\sqrt\Delta\mp2\as}{r-2}
+=\frac{C}{r\sqrt\Delta\pm2\as}.
+\label{eq:Rpm}
+\end{equation}
+The last form shows that $R_+$ is regular down to $r_+$, whereas $R_-$ diverges at $r=2$, inside which nothing can counter-rotate. Both conditions $R_\pm'=0$ reduce to $r(r-3)^2=4\as^2$, with the root below (above) $r=3$ belonging to $R_+$ ($R_-$):
+\begin{align}
+\rph{\pm}&=2\Big\{1+\cos\!\Big[\tfrac23\arccos(\mp\as)\Big]\Big\},
+\label{eq:rph}\\
+\bc{\pm}&=R_\pm(\rph{\pm})=\tfrac12\sqrt{\rph{\pm}}\,(\rph{\pm}+3).
+\label{eq:bc}
+\end{align}
+These are the photon rings of Bardeen, Press, and Teukolsky~\cite{BPT1972}. The single throat $R=\sqrt{27}$ splits, linearly at small spin, $\bc{\pm}\simeq\sqrt{27}\mp2\as$. Figure~\ref{fig:main}(a) shows both curves.
+
+\subsection{Flat-space medium}
+
+Any two-dimensional metric is conformally flat. The laboratory radius $\rho(r)$ defined by
+\begin{equation}
+\frac{d\ln\rho}{dr}=\sqrt{\frac{h_{rr}}{h_{\phi\phi}}}=\frac{\sqrt{r(r-2)}}{\Delta},
+\label{eq:rho}
+\end{equation}
+with $\rho/r\to1$ at infinity, turns Eq.~(\ref{eq:randers}) into $dt=n|d\bm x|+\bm g\cdot d\bm x$, where
+\begin{equation}
+n(\rho)=\frac{r\sqrt\Delta}{(r-2)\,\rho},\qquad
+\bm g=\frac{g_\phi}{\rho}\,\hat{\bm\phi}.
+\label{eq:medium}
+\end{equation}
+Rays in the plane are those of the impedance-matched bi-anisotropic medium~\cite{Plebanski1960,LeonhardtPhilbin2006}
+\begin{equation}
+\bm D=n\bm E-\bm g\times\bm H,\qquad \bm B=n\bm H+\bm g\times\bm E,
+\label{eq:DB}
+\end{equation}
+whose plane waves obey $|\bm k-\omega\bm g|=n\omega$. For a slowly moving dielectric $\bm g\simeq-(n^2-1)\bm v/c$, so $g_\phi<0$ corresponds to co-rotating flow, as expected of frame dragging.
+
+For a ray of impact parameter $b=k_\phi/\omega$ and local twist $S_b=d\phi/d\ln\rho$, Hamilton's equations give
+\begin{equation}
+n(\rho)=\frac{|b-g_\phi(\rho)|}{\rho}\sqrt{1+\frac1{S_b(\rho)^2}} .
+\label{eq:ident}
+\end{equation}
+This is Eq.~(\ref{eq:iso}) with $R\to|b-g_\phi|$. The isotropic index is fitted to one ray; with $g_\phi$ included, one $n$ serves every $b$ of either sign.
+
+\subsection{Continuation through the ergosphere}
+
+The prograde ring reaches $r=2$ at $\as=1/\sqrt2$. For $\as=0.9$ and $0.956$ it lies inside the ergoregion, at $r=1.558$ and $1.361$, where the static medium (\ref{eq:medium}) does not exist. The dual Zermelo form~\cite{Gibbons2009} also ceases to be a Finsler norm there, but its data, an index and a flow, stay regular. Solving the null condition $g^{\mu\nu}k_\mu k_\nu=0$ for the frequency gives
+\begin{equation}
+\omega=\frac{|\bm k|}{n_Z}+\varpi m,\quad
+\varpi=\frac{2\as}{C},\quad
+n_Z=\frac{C}{r\sqrt\Delta\,\rho_Z},
+\label{eq:zermelo}
+\end{equation}
+with $d\ln\rho_Z/dr=r^{3/2}/\sqrt{\Delta C}$. This is an isotropic medium of index $n_Z$ rotating differentially at the frame-dragging rate $\varpi$, and it is regular for all $r>r_+$. The flow outruns the local wave speed, $\varpi\rho_Z>1/n_Z$, exactly where $r<2$; Ref.~\cite{Dehkordi2025} treats the geometry of this strong-wind regime. The tangential angular velocities are $\Omega_\pm=\varpi\pm r\sqrt\Delta/C=\pm1/R_\pm$, so Eqs.~(\ref{eq:rph}) and (\ref{eq:bc}) hold at every spin. A uniformly rotating frame is an alternative, but no single one contains both rings unless $\as<0.909$.
+
+\subsection{Ray-tracing test}
+
+We tabulated $(n,g_\phi)$ and $(n_Z,\varpi)$ on the flat plane and integrated Hamilton's equations for $\as=0$, $0.5$, $0.9$, and $0.956$, from $r=100$ with $|b|/\bc{\pm}=0.98$, $1.001$, and $1.2$ in both senses. The reference is the quadrature of Carter's first-order equations. The largest discrepancy is $3\times10^{-7}$~rad for the Randers form, used for $r\ge2.05$, and $5\times10^{-6}$~rad for the Zermelo form, followed to $r-r_+=10^{-7}$. The latter occurs for a prograde ray at $\as=0.956$ that winds $4.07$ times. Equation~(\ref{eq:ident}) holds along the Randers rays to $10^{-12}$.
+
+Near the horizon every plunging ray, whatever the sign of $b$, is dragged into co-rotation and follows $d\phi/d\ln(r-r_+)\to-\tau/2$; the fitted slopes agree to $2\times10^{-5}$. Proper distance grows as $(r-r_+)^{1/2}$, as does $\rho_Z-\rho_{Z+}$, so this is the twist $\tau$ of Eq.~(\ref{eq:iso}). The isotropic medium, being reversible, instead gives $+\tau$ and $-\tau$ for the two senses. It reproduces the horizon spiral of prograde light only.
+
+\section{Split cutoffs and ringdown}
+
+\subsection{Wave equation}
+
+In the medium (\ref{eq:medium}) a scalar wave, or an $E_z$-polarized wave in the eikonal limit, obeys $(\nabla-i\omega\bm g)^2\psi+n^2\omega^2\psi=0$. For $\psi=\rho^{-1/2}u(\rho)\,e^{i(m\phi-\omega t)}$,
+\begin{equation}
+u''+\Big[n^2\omega^2-\frac{(m-\omega g_\phi)^2-\frac14}{\rho^2}\Big]u=0 .
+\label{eq:wave}
+\end{equation}
+The one-form shifts $m\to m-\omega g_\phi$ (with $c$ restored, $m-\omega g_\phi/c$) and removes the $\pm m$ degeneracy. Apart from the $\frac14$, the bracket factorizes as $(\omega R_+-m)(\omega R_-+m)/\rho^2$. In terms of $r$,
+\begin{equation}
+k_r^2=\frac{rC}{\Delta^2}\,(\omega-m\Omega_+)(\omega-m\Omega_-),
+\label{eq:kr}
+\end{equation}
+which is regular across $r=2$ and is the exact radial function for equatorial Kerr rays.
+
+\subsection{Barrier-top cutoffs and the horizon limit}
+
+Waves are evanescent where $\omega/m$ lies between $\Omega_-$ and $\Omega_+$. The barrier tops are the extrema of $\Omega_\pm$, that is, the two throats:
+\begin{equation}
+f_{m,\pm}=\frac{|m|\,c}{2\pi\,\bc{\pm}},\qquad
+\frac{f_{m,\pm}}{f_m}\simeq1\pm\frac{2\as}{\sqrt{27}}\ \ (\as\ll1),
+\label{eq:cut}
+\end{equation}
+where $f_m=|m|c/(2\pi\sqrt{27}M)$ is the isotropic cutoff. Since $\bc{+}<\bc{-}$, prograde waves need the higher frequency to enter, by a factor $2.72$ at $\as=0.956$. The linear term is the analogue of a Zeeman splitting: it shifts $\omega$ by $\pm|m|\,\varpi(3M)$, so the frame-dragging rate at the ring plays the part of the Larmor frequency.
+
+The isotropic medium ends in a guide of constant optical radius $R/\as$, which cuts off at $f_m^{\rm guide}=\as f_m$~\cite{Hamlet2026c}. In Kerr, $\Omega_+$ and $\Omega_-$ both tend to the horizon angular velocity~\cite{BCH1973} $\Omega_H=\as/2r_+$. The guide radius becomes
+\begin{equation}
+R_+(r_+)=\frac{c}{\Omega_H}=\frac{2r_+}{\as},\qquad
+f^{\rm guide}_{m,+}=\frac{m\Omega_H}{2\pi}.
+\label{eq:guide}
+\end{equation}
+The $1/\as$ law survives, with $2r_+$ in place of $R$, but its meaning changes. The evanescent band closes at the horizon, where $k_r\propto|\omega-m\Omega_H|/\Delta$ is real on both sides of $m\Omega_H$. For $\omega<m\Omega_H$ the energy flux is reversed and the wave is superradiantly amplified. This is a threshold rather than a cutoff, and retrograde waves have none. The ratio $f^{\rm guide}_{m,+}/f_{m,+}=\Omega_H\bc{+}$ is $0.549$, $0.891$, and $0.940$ at $\as=0.5$, $0.9$, and $0.956$, close to the isotropic value $\as$.
+
+\subsection{Quasinormal modes and transmission}
+
+\begin{table*}[t]
+\caption{Fundamental quasinormal frequencies $M\,\mathrm{Re}\,\omega_{l,m=\pm l}$ of Kerr (Leaver's method) for electromagnetic ($s=-1$) and gravitational ($s=-2$) perturbations. Percentage errors are $\varepsilon$ for the bare cutoff $l/\bc{\pm}$ and $\varepsilon'$ for Eq.~(\ref{eq:nlo}), which adds the polar zero-point term. The last column is $|\varepsilon|$ extrapolated to $l\to\infty$ by a cubic in $1/l$ through $l=5$, $10$, $20$, and $40$.}
+\label{tab:qnm}
+\begin{ruledtabular}
+\footnotesize
+\begin{tabular}{cccccc ccc ccc ccc c}
+ & & & & & & \multicolumn{3}{c}{$l=2$} & \multicolumn{3}{c}{$l=5$} & \multicolumn{3}{c}{$l=10$} & $l\to\infty$\\
+$\as$ & $m$ & $\rph{\pm}$ & $\bc{\pm}$ & $\kappa_\pm$ & $s$ & $M\omega_R$ & $\varepsilon$ & $\varepsilon'$ & $M\omega_R$ & $\varepsilon$ & $\varepsilon'$ & $M\omega_R$ & $\varepsilon$ & $\varepsilon'$ & $|\varepsilon|$\\
+\hline
+0 & $\pm$ & 3.0000 & 5.1962 & 1.0000 & $-1$ & 0.4576 & $-15.9$ & $+5.14$ & 1.0479 & $-8.2$ & $+1.01$ & 2.0152 & $-4.5$ & $+0.27$ & 0.001 \\
+ & & & &  & $-2$ & 0.3737 & $+3.0$ & $+28.76$ & 1.0123 & $-4.9$ & $+4.56$ & 1.9968 & $-3.6$ & $+1.20$ & 0.006 \\[1pt]
+0.5 & $+$ & 2.3473 & 4.0963 & 0.7616 & $-1$ & 0.5554 & $-12.1$ & $+4.65$ & 1.3017 & $-6.2$ & $+0.92$ & 2.5279 & $-3.4$ & $+0.25$ & 0.001 \\
+ & & & &  & $-2$ & 0.4641 & $+5.2$ & $+25.23$ & 1.2593 & $-3.1$ & $+4.31$ & 2.5054 & $-2.6$ & $+1.15$ & 0.005 \\[1pt]
+0.5 & $-$ & 3.5321 & 6.1382 & 1.1668 & $-1$ & 0.4002 & $-18.6$ & $+5.17$ & 0.9004 & $-9.5$ & $+1.02$ & 1.7194 & $-5.2$ & $+0.28$ & 0.001 \\
+ & & & &  & $-2$ & 0.3243 & $+0.5$ & $+29.78$ & 0.8698 & $-6.3$ & $+4.58$ & 1.7038 & $-4.4$ & $+1.20$ & 0.007 \\[1pt]
+0.9 & $+$ & 1.5579 & 2.8444 & 0.3871 & $-1$ & 0.7504 & $-6.3$ & $+2.76$ & 1.8153 & $-3.2$ & $+0.58$ & 3.5778 & $-1.7$ & $+0.16$ & 0.001 \\
+ & & & &  & $-2$ & 0.6716 & $+4.7$ & $+14.82$ & 1.7719 & $-0.8$ & $+3.05$ & 3.5534 & $-1.1$ & $+0.85$ & 0.004 \\[1pt]
+0.9 & $-$ & 3.9103 & 6.8323 & 1.2746 & $-1$ & 0.3674 & $-20.3$ & $+5.05$ & 0.8168 & $-10.4$ & $+1.01$ & 1.5526 & $-5.7$ & $+0.28$ & 0.002 \\
+ & & & &  & $-2$ & 0.2972 & $-1.5$ & $+29.86$ & 0.7893 & $-7.3$ & $+4.54$ & 1.5386 & $-4.9$ & $+1.19$ & 0.007 \\[1pt]
+0.956 & $+$ & 1.3612 & 2.5441 & 0.2681 & $-1$ & 0.8231 & $-4.5$ & $+1.91$ & 2.0095 & $-2.2$ & $+0.42$ & 3.9785 & $-1.2$ & $+0.12$ & 0.001 \\
+ & & & &  & $-2$ & 0.7587 & $+3.6$ & $+10.56$ & 1.9722 & $-0.3$ & $+2.33$ & 3.9569 & $-0.7$ & $+0.67$ & 0.004 \\[1pt]
+0.956 & $-$ & 3.9607 & 6.9265 & 1.2884 & $-1$ & 0.3635 & $-20.6$ & $+5.03$ & 0.8067 & $-10.5$ & $+1.01$ & 1.5325 & $-5.8$ & $+0.28$ & 0.002 \\
+ & & & &  & $-2$ & 0.2940 & $-1.8$ & $+29.84$ & 0.7796 & $-7.4$ & $+4.53$ & 1.5187 & $-4.9$ & $+1.19$ & 0.007
+\end{tabular}
+\end{ruledtabular}
+\end{table*}
+
+Quasinormal modes are waves trapped at the barrier top~\cite{Cardoso2009,Yang2012}, so $2\pi f_{l,\pm}$ should approach $\mathrm{Re}\,\omega_{l,m=\pm l}$. The planar medium omits the polar zero-point motion that a mode with $l=|m|$ still has. For the lowest polar state Carter's constant is $Q\simeq\sqrt{m^2-\as^2\omega^2}$. Perturbing the ring condition to first order in $Q$ gives
+\begin{equation}
+M\,\mathrm{Re}\,\omega_{l,\pm l}\simeq\frac{l+\frac12\kappa_\pm}{\bc{\pm}},\qquad
+\kappa_\pm=\frac{\sqrt3}{2}\,\frac{\rph{\pm}-1}{\sqrt{\rph{\pm}}},
+\label{eq:nlo}
+\end{equation}
+where $\kappa_\pm$ is the ratio of polar to azimuthal frequency at the ring. The same coefficient appears in Dolan's expansion~\cite{Dolan2010} as $(1-2x)/\sqrt{1-x^2}$ with $x=\pm\as/\bc{\pm}$. At $\as=0$, $\kappa=1$ and Eq.~(\ref{eq:nlo}) gives the leading terms of the Maxwell barrier top $\sqrt{l(l+1)}\,c/R$ of Ref.~\cite{Hamlet2026c}. The error of the bare cutoff is $\varepsilon\simeq-\kappa_\pm/2l$, which vanishes as $l\to\infty$ on both branches.
+
+Table~\ref{tab:qnm} tests this against frequencies computed with Leaver's continued fraction~\cite{Leaver1985}. All modes with $l\le10$ agree with an independent code~\cite{Stein2019} to $4\times10^{-12}$, and the $\as=0$ electromagnetic entries with those of Ref.~\cite{Hamlet2026c}. The extrapolated error is below $0.008\%$ in every case. For electromagnetic waves Eq.~(\ref{eq:nlo}) is accurate to $5.2\%$ at $l=2$ and $0.3\%$ at $l=10$, and it gives the splitting $\omega_{l,+}-\omega_{l,-}$ at $\as=0.956$ to $0.6\%$ and $0.03\%$. For gravitational waves the bare cutoff is within about $5\%$ at $l=2$, but this is a coincidence: the spin-weight correction, of relative order $1/l^2$, nearly cancels the polar term, and adding that term alone raises the error to $11$--$30\%$. The medium fixes the eikonal splitting, not the low-$l$ gravitational spectrum.
+
+\begin{figure*}[t]
+\includegraphics[width=\textwidth]{fig1.pdf}
+\caption{Non-reciprocal medium at $\as=0.956$. (a) Optical radii $R_+$ (prograde) and $R_-$ (retrograde) from Eq.~(\ref{eq:Rpm}). The minima are the split throats, at the photon rings. In the shaded ergoregion the static Randers form does not exist and $R_+$ comes from the Zermelo form. (b) Transmitted energy share $T_{2,\pm}$ for $l=2$, $m=\pm2$ scalar waves on the full Kerr background. Dotted lines mark the bare cutoffs $|m|/\bc{\pm}$ of Eq.~(\ref{eq:cut}). The triangle marks $m\Omega_H=0.739$, below which the prograde wave is amplified, by at most $0.11\%$.}
+\label{fig:main}
+\end{figure*}
+
+Figure~\ref{fig:main}(b) shows the transmitted share of energy from numerical solution of $\Box\psi=0$ on Kerr, whose equatorial eikonal limit is Eq.~(\ref{eq:kr}). Half transmission occurs at $M\omega=0.851$ (prograde) and $0.387$ (retrograde), against $0.839$ and $0.382$ from Eq.~(\ref{eq:nlo}). Between these frequencies nearly all counter-rotating waves enter and nearly all co-rotating ones are reflected.
+
+\section{Discussion}
+
+The static medium, Eqs.~(\ref{eq:medium}) and (\ref{eq:DB}), needs a graded index and an azimuthal magnetoelectric susceptibility, both available in principle in bi-anisotropic metamaterials~\cite{LeonhardtPhilbin2006,Pendry2006}. Both $n$ and $g_\phi$ diverge at the ergosphere, so a device must stop at a finite inner radius outside $r=2M$. It can hold the retrograde throat at any spin, but the prograde one only for $\as<1/\sqrt2$. The moving medium of Eq.~(\ref{eq:zermelo}) needs a cutoff only at the horizon, where $n_Z$ diverges, but for $r<2M$ it must flow faster than the local wave speed. That is unrealistic for a bulk dielectric, though not for surface waves on a fluid.
+
+These results remove the limitation stated in Sec.~IV of Ref.~\cite{Hamlet2026c}. The twist $\tau$ survives, now for both senses. The throat splits in two, and the guide cutoff becomes the superradiant threshold. The question arose in a broader geometric framework~\cite{Hamlet2026a,Hamlet2026b}, whose further assumptions are neither used nor tested here. One statement of Ref.~\cite{Hamlet2026b} is refined: spin leaves the harmonics $f_m$ unchanged in the isotropic medium, but around the equator of a Kerr black hole it splits them.
+
+\begin{acknowledgments}
+Claude Opus 5.6 (Anthropic) was used to derive and check the equations, write and run the numerical code, search the literature, and draft the text. The spiral and toroidal geometry that motivated the work is the author's. The author takes full responsibility for the content.
+\end{acknowledgments}
+
+\textit{Data availability.}---The script that reproduces the numbers, Table~\ref{tab:qnm}, and Fig.~\ref{fig:main} is supplied as Supplemental Material.
+
+\begin{thebibliography}{99}
+\bibitem{Gordon1923} W. Gordon, Ann. Phys. (Leipzig) \textbf{72}, 421 (1923).
+\bibitem{Plebanski1960} J. Plebanski, Phys. Rev. \textbf{118}, 1396 (1960).
+\bibitem{LeonhardtPhilbin2006} U. Leonhardt and T. G. Philbin, New J. Phys. \textbf{8}, 247 (2006).
+\bibitem{Pendry2006} J. B. Pendry, D. Schurig, and D. R. Smith, Science \textbf{312}, 1780 (2006).
+\bibitem{Gibbons2009} G. W. Gibbons, C. A. R. Herdeiro, C. M. Warnick, and M. C. Werner, Phys. Rev. D \textbf{79}, 044022 (2009).
+\bibitem{Hamlet2026c} C. Hamlet, Effective optical medium and asymptotic waveguide geometry for logarithmic spiral trajectories near spinning black holes, Zenodo (2026), \href{https://doi.org/10.5281/zenodo.25785329}{doi:10.5281/zenodo.25785329}.
+\bibitem{BPT1972} J. M. Bardeen, W. H. Press, and S. A. Teukolsky, Astrophys. J. \textbf{178}, 347 (1972).
+\bibitem{Dehkordi2025} H. R. Dehkordi, M. Richartz, and A. Saa, arXiv:2501.09536.
+\bibitem{BCH1973} J. M. Bardeen, B. Carter, and S. W. Hawking, Commun. Math. Phys. \textbf{31}, 161 (1973).
+\bibitem{Cardoso2009} V. Cardoso, A. S. Miranda, E. Berti, H. Witek, and V. T. Zanchin, Phys. Rev. D \textbf{79}, 064016 (2009).
+\bibitem{Yang2012} H. Yang, D. A. Nichols, F. Zhang, A. Zimmerman, Z. Zhang, and Y. Chen, Phys. Rev. D \textbf{86}, 104006 (2012).
+\bibitem{Dolan2010} S. R. Dolan, Phys. Rev. D \textbf{82}, 104003 (2010).
+\bibitem{Leaver1985} E. W. Leaver, Proc. R. Soc. London A \textbf{402}, 285 (1985).
+\bibitem{Stein2019} L. C. Stein, J. Open Source Softw. \textbf{4}, 1683 (2019).
+\bibitem{Hamlet2026a} C. Hamlet, The Chase Model I: an endless path from $3GM/c^2$ through nested black holes and universes, Zenodo (2026), \href{https://doi.org/10.5281/zenodo.25768320}{doi:10.5281/zenodo.25768320}.
+\bibitem{Hamlet2026b} C. Hamlet, The Chase Model II: shared light, golden spin and the growth of nested black holes, Zenodo (2026), \href{https://doi.org/10.5281/zenodo.25771180}{doi:10.5281/zenodo.25771180}.
+\end{thebibliography}
+
+\end{document}
